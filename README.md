@@ -16,6 +16,8 @@ It loads the page with all plugins and without each of them in turn, several tim
 
 Tell it what is wrong: the page shows an error, a text is missing, or a text is there that should not be. It switches off half of the plugins, then half of the rest, so 30 plugins take about ten loads. It also finds **two plugins that do not get along**, and says so when the reason is not a plugin at all.
 
+![Photo Gallery and Slider do not get along](docs/pair.png)
+
 ## Install
 
 1. Download [whichplugin.zip](https://github.com/z00mggwp/whichplugin/releases/latest/download/whichplugin.zip)

@@ -6,6 +6,8 @@ export WP_DIR=${WP_DIR:-/tmp/whichplugin-site} SITE=http://127.0.0.1:8090 WP_PAS
 w() { wp --path="$WP_DIR" "$@"; }
 wp core download --path="$WP_DIR" --version="${WP_VERSION:-latest}" --quiet
 w config create --dbname=wp_test --dbuser=root --dbpass=root --dbhost=127.0.0.1 --quiet
+# An old WordPress would update itself in the middle of the tests
+w config set AUTOMATIC_UPDATER_DISABLED true --raw --quiet
 w db create --quiet
 w core install --url="$SITE" --title="Corner Shop" --admin_user=admin --admin_password="$WP_PASS" --admin_email=admin@example.com --skip-email --quiet
 mkdir "$WP_DIR/wp-content/plugins/whichplugin"
