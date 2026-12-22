@@ -18,4 +18,4 @@ PHP_CLI_SERVER_WORKERS=6 php -S 127.0.0.1:8090 -t "$WP_DIR" > /tmp/site.log 2>&1
 server=$!
 trap 'kill $server' EXIT
 for i in $(seq 30); do curl -sf -o /dev/null "$SITE" && break; sleep 0.5; done
-node --test tests/site.test.js || { grep -v "Accepted\|Closing\|\[200\]" /tmp/site.log | tail -30; exit 1; }
+node --test tests/site.test.js || { grep -v "Accepted\|Closing" /tmp/site.log | head -60; exit 1; }

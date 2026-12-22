@@ -74,7 +74,8 @@ function whichplugin_try( WP_REST_Request $request ) {
 			$result['measured'] = true;
 			$result['culprit']  = whichplugin_owner( (string) $facts['file'] );
 			// The rest of the path says nothing to the reader, and is better not on a screenshot
-			$result['file'] = str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( (string) $facts['file'] ) );
+			$result['error'] = str_replace( array( wp_normalize_path( ABSPATH ), ABSPATH ), '', (string) $facts['error'] );
+			$result['file']  = str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( (string) $facts['file'] ) );
 		}
 		$html = str_replace( $found[0], '', $html );
 	}

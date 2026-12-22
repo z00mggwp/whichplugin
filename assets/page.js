@@ -29,6 +29,7 @@
 	function drawStrips() {
 		var perRow = Math.max(3, Math.min(12, Math.floor((strips.clientWidth - 40) / 84))), row;
 		strips.textContent = '';
+		strips.style.setProperty('--cell', Math.min(128, Math.floor((strips.clientWidth - 40) / Math.min(perRow, plugins.length || 1))) + 'px');
 		plugs = {};
 		plugins.forEach(function (p, i) {
 			if (i % perRow === 0) {
@@ -36,7 +37,7 @@
 				strips.appendChild(row);
 			}
 			var cell = el('div', 'wp-which-cell'), plug = el('div', 'wp-which-plug');
-			plug.innerHTML = '<svg viewBox="0 0 48 92" width="48" height="92"><path class="cable" d="M24 0V34"/><path class="pins" d="M17 78v12M31 78v12"/><path class="body" d="M16 32h16v8h5a5 5 0 0 1 5 5v27a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V45a5 5 0 0 1 5-5h5z"/></svg>';
+			plug.innerHTML = '<svg viewBox="0 0 48 92" width="48" height="92"><path class="cable" d="M24 -80V34"/><path class="pins" d="M17 78v12M31 78v12"/><path class="body" d="M16 32h16v8h5a5 5 0 0 1 5 5v27a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V45a5 5 0 0 1 5-5h5z"/></svg>';
 			cell.title = p.name;
 			cell.appendChild(plug);
 			cell.appendChild(el('i', 'wp-which-socket'));
@@ -92,7 +93,7 @@
 			li.appendChild(bar);
 			var says = el('div', 'says');
 			says.appendChild(el('b', '', x.error ? t.cannot : x.sure ? say(t.costs, number(x.ms)) : t.hardly));
-			if (!x.error && x.queries > 0) says.appendChild(el('small', '', say(t.queries, x.queries)));
+			if (!x.error && x.queries > 1) says.appendChild(el('small', '', say(t.queries, x.queries)));
 			li.appendChild(says);
 			list.appendChild(li);
 		});

@@ -39,10 +39,23 @@ test('whichplugin on a real site', { timeout: 400000 }, async t => {
 		assert.equal(await page.locator('.wp-which-cell').count(), 9);
 		await shot('start');
 		await page.click('#wp-which-go');
-		await page.waitForSelector('.wp-which-cell.off', { timeout: 60000 });
-		await page.waitForTimeout(400);
-		await shot('running');
-		await page.waitForSelector('.wp-which-bars', { timeout: 120000 });
+		const started = Date.now();
+		try {
+			await page.waitForSelector('.wp-which-cell.off', { timeout: 30000 });
+			// Slowly, for the picture
+			const slowly = async route => { await new Promise(r => setTimeout(r, 1500)); await route.continue(); };
+			await page.route(/whichplugin(%2F|\/)v1/, slowly);
+			await page.waitForTimeout(1700);
+			if (!await page.locator('.wp-which-cell.off').count()) await page.waitForSelector('.wp-which-cell.off');
+			await page.waitForTimeout(300);
+			await shot('running');
+			await page.unroute(/whichplugin(%2F|\/)v1/, slowly);
+			await page.waitForSelector('.wp-which-bars', { timeout: 90000 });
+		} catch (e) {
+			console.log(`after ${Date.now() - started} ms: ${await page.locator('#wp-which-now').innerText()} / ${await page.locator('#wp-which-out').innerText()}`);
+			await shot('stuck');
+			throw e;
+		}
 		await shot('slow');
 		const rows = await page.locator('.wp-which-bars li').allInnerTexts();
 		console.log(rows.map(r => r.replace(/\s*\n\s*/g, ' | ')).join('\n'));
