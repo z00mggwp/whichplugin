@@ -14,6 +14,11 @@ test('whichplugin on a real site', { timeout: 400000 }, async t => {
 	const browser = await chromium.launch();
 	const page = await browser.newPage({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2 });
 	const errors = [];
+	let delay = 0;
+	await page.route(/whichplugin(%2F|\/)v1/, async route => {
+		await new Promise(r => setTimeout(r, delay));
+		await route.continue().catch(() => {});
+	});
 	page.on('pageerror', e => errors.push(e.message));
 	const shot = name => page.locator('.wp-which').screenshot({ path: `pictures/${name}.png` });
 	const open = async () => { await page.goto(site + '/wp-admin/tools.php?page=whichplugin'); await page.waitForSelector('.wp-which-cell'); };
@@ -43,13 +48,12 @@ test('whichplugin on a real site', { timeout: 400000 }, async t => {
 		try {
 			await page.waitForSelector('.wp-which-cell.off', { timeout: 30000 });
 			// Slowly, for the picture
-			const slowly = async route => { await new Promise(r => setTimeout(r, 1500)); await route.continue(); };
-			await page.route(/whichplugin(%2F|\/)v1/, slowly);
+			delay = 1500;
 			await page.waitForTimeout(1700);
 			if (!await page.locator('.wp-which-cell.off').count()) await page.waitForSelector('.wp-which-cell.off');
 			await page.waitForTimeout(300);
 			await shot('running');
-			await page.unroute(/whichplugin(%2F|\/)v1/, slowly);
+			delay = 0;
 			await page.waitForSelector('.wp-which-bars', { timeout: 90000 });
 		} catch (e) {
 			console.log(`after ${Date.now() - started} ms: ${await page.locator('#wp-which-now').innerText()} / ${await page.locator('#wp-which-out').innerText()}`);

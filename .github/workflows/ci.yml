@@ -36,6 +36,9 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           tools: wp-cli
+        env:
+          fpm: true
+      - run: command -v nginx || (sudo apt-get update -q && sudo apt-get install -yq nginx-light)
       - run: sudo systemctl start mysql
       - run: npm install --no-save playwright && npx playwright install --with-deps --only-shell chromium
       - run: bash tests/site.sh
