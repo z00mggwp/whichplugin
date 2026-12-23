@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # whichplugin
 
 **Your WordPress site is slow or broken, and you suspect a plugin. Which one?**
